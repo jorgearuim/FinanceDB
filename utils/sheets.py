@@ -12,8 +12,9 @@ DATA_DIR.mkdir(exist_ok=True)
 SHEET_SCHEMAS = {
     "transactions": ["date", "type", "category", "description", "amount"],
     "investments":  ["date", "asset_type", "ticker", "action", "quantity", "price", "total"],
-    "net_worth":    ["date", "cash", "investments", "real_estate", "other_assets",
-                     "mortgage", "car_loan", "credit_cards", "other_debt", "net_worth"],
+    "net_worth":    ["date", "savings", "real_estate", "funds", "stocks",
+                     "venture_capital", "crypto", "mortgage", "car_loan",
+                     "credit_cards", "other_debt", "net_worth"],
 }
 
 

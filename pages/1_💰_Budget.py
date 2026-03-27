@@ -9,7 +9,7 @@ from utils.charts import monthly_bar, expense_donut
 
 st.set_page_config(page_title="Budget", page_icon="💰", layout="wide")
 st.title("💰 Budget Tracker")
-st.caption("Log your income and expenses, and track your spending patterns.")
+st.caption("Registra tus ingresos y gastos, y analiza tus patrones de gasto.")
 st.divider()
 
 INCOME_CATEGORIES  = ["Salary", "Freelance", "Dividends", "Rental", "Bonus", "Other"]
@@ -18,32 +18,32 @@ EXPENSE_CATEGORIES = ["Housing", "Food & Dining", "Transport", "Health",
                       "Travel", "Insurance", "Other"]
 
 # ── Input Form ────────────────────────────────────────────────────────────────
-st.subheader("➕ Add Transaction")
+st.subheader("➕ Añadir Transacción")
 
 with st.form("add_transaction", clear_on_submit=True):
     col1, col2 = st.columns(2)
     with col1:
-        tx_date   = st.date_input("Date", value=date.today())
-        tx_type   = st.selectbox("Type", ["Income", "Expense"])
+        tx_date   = st.date_input("Fecha", value=date.today())
+        tx_type   = st.selectbox("Tipo", ["Income", "Expense"])
     with col2:
-        tx_amount = st.number_input("Amount ($)", min_value=0.01, step=0.01, format="%.2f")
-        tx_desc   = st.text_input("Description", placeholder="e.g. Monthly salary, Grocery run…")
+        tx_amount = st.number_input("Importe (€)", min_value=0.01, step=0.01, format="%.2f")
+        tx_desc   = st.text_input("Descripción", placeholder="ej. Nómina mensual, Compra supermercado…")
 
     if tx_type == "Income":
-        tx_category = st.selectbox("Category", INCOME_CATEGORIES)
+        tx_category = st.selectbox("Categoría", INCOME_CATEGORIES)
     else:
-        tx_category = st.selectbox("Category", EXPENSE_CATEGORIES)
+        tx_category = st.selectbox("Categoría", EXPENSE_CATEGORIES)
 
-    submitted = st.form_submit_button("💾 Save Transaction", use_container_width=True)
+    submitted = st.form_submit_button("💾 Guardar Transacción", use_container_width=True)
 
     if submitted:
         if tx_amount <= 0:
-            st.error("Amount must be greater than 0.")
+            st.error("El importe debe ser mayor que 0.")
         else:
             append_row("transactions", [
                 str(tx_date), tx_type, tx_category, tx_desc, tx_amount
             ])
-            st.success(f"✅ {tx_type} of ${tx_amount:,.2f} saved successfully!")
+            st.success(f"✅ {tx_type} de €{tx_amount:,.2f} guardado correctamente!")
 
 st.divider()
 
@@ -51,7 +51,7 @@ st.divider()
 df = get_all_records("transactions")
 
 if df.empty:
-    st.info("No transactions yet. Add your first one above!")
+    st.info("Sin transacciones todavía. ¡Añade la primera arriba!")
 else:
     df["amount"] = pd.to_numeric(df["amount"], errors="coerce").fillna(0)
     df["date"]   = pd.to_datetime(df["date"], errors="coerce")
@@ -62,9 +62,9 @@ else:
     net           = total_income - total_expense
 
     c1, c2, c3 = st.columns(3)
-    c1.metric("Total Income (All Time)",   f"${total_income:,.0f}")
-    c2.metric("Total Expenses (All Time)", f"${total_expense:,.0f}")
-    c3.metric("Net Balance",               f"${net:,.0f}", delta_color="normal" if net >= 0 else "inverse")
+    c1.metric("Total Ingresos (Histórico)",  f"€{total_income:,.0f}")
+    c2.metric("Total Gastos (Histórico)",    f"€{total_expense:,.0f}")
+    c3.metric("Saldo Neto",                  f"€{net:,.0f}", delta_color="normal" if net >= 0 else "inverse")
 
     st.divider()
 
@@ -78,12 +78,11 @@ else:
     st.divider()
 
     # Recent transactions table
-    st.subheader("📋 Recent Transactions")
+    st.subheader("📋 Últimas Transacciones")
     recent = df.sort_values("date", ascending=False).head(50).copy()
     recent["date"]   = recent["date"].dt.strftime("%Y-%m-%d")
-    recent["amount"] = recent["amount"].apply(lambda x: f"${x:,.2f}")
+    recent["amount"] = recent["amount"].apply(lambda x: f"€{x:,.2f}")
 
-    # Color-code type column
     def color_type(val):
         color = "#00C9A7" if val == "Income" else "#FF6B6B"
         return f"color: {color}; font-weight: bold"
