@@ -16,7 +16,7 @@ st.set_page_config(
 
 # ── Header ────────────────────────────────────────────────────────────────────
 st.title("💎 Personal Finance Dashboard")
-st.caption(f"Last updated: {date.today().strftime('%B %d, %Y')}")
+st.caption(f"Última actualización: {date.today().strftime('%d de %B de %Y')}")
 st.divider()
 
 # ── Load data ─────────────────────────────────────────────────────────────────
@@ -65,45 +65,45 @@ else:
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric(
-    "💰 Monthly Income",
-    f"${monthly_income:,.0f}",
-    help="Total income recorded this calendar month",
+    "💰 Ingresos del Mes",
+    f"€{monthly_income:,.0f}",
+    help="Total de ingresos registrados este mes",
 )
 col2.metric(
-    "💸 Monthly Expenses",
-    f"${monthly_expense:,.0f}",
-    delta=f"-${monthly_expense:,.0f}" if monthly_expense else None,
+    "💸 Gastos del Mes",
+    f"€{monthly_expense:,.0f}",
+    delta=f"-€{monthly_expense:,.0f}" if monthly_expense else None,
     delta_color="inverse",
-    help="Total expenses recorded this calendar month",
+    help="Total de gastos registrados este mes",
 )
 col3.metric(
-    "🏦 Net Savings",
-    f"${net_savings:,.0f}",
-    delta=f"{'▲' if net_savings >= 0 else '▼'} {abs(net_savings/monthly_income*100):.1f}% of income" if monthly_income else None,
+    "🏦 Ahorro Neto",
+    f"€{net_savings:,.0f}",
+    delta=f"{'▲' if net_savings >= 0 else '▼'} {abs(net_savings/monthly_income*100):.1f}% de ingresos" if monthly_income else None,
     delta_color="normal" if net_savings >= 0 else "inverse",
 )
 col4.metric(
-    "📈 Portfolio Value",
-    f"${portfolio_value:,.0f}",
-    help="Net invested (buys minus sells)",
+    "📈 Valor de Cartera",
+    f"€{portfolio_value:,.0f}",
+    help="Neto invertido (compras menos ventas)",
 )
 
 st.divider()
 
 # ── Net Worth Chart ────────────────────────────────────────────────────────────
-st.subheader("Net Worth Over Time")
+st.subheader("Patrimonio Neto")
 st.plotly_chart(net_worth_line(nw_df), use_container_width=True)
 
 # ── Quick tips ────────────────────────────────────────────────────────────────
-with st.expander("🚀 Getting started"):
+with st.expander("🚀 Cómo empezar"):
     st.markdown("""
-    **Navigate using the sidebar:**
-    - **💰 Budget** — Log income and expenses, view monthly trends
-    - **📈 Investments** — Track your portfolio (stocks, ETFs, crypto, etc.)
-    - **🏦 Net Worth** — Record snapshots of your assets and liabilities
+    **Navega usando la barra lateral:**
+    - **💰 Budget** — Registra ingresos y gastos, visualiza tendencias mensuales
+    - **📈 Investments** — Gestiona tu cartera (acciones, ETFs, cripto, etc.)
+    - **🏦 Net Worth** — Registra snapshots de tus activos y pasivos
 
-    **Data storage:**
-    - Without Google Sheets credentials, data is saved locally to `data/*.csv`
-    - To enable cloud sync, add your GCP service account to `.streamlit/secrets.toml`
-    - See `README.md` for the full setup guide
+    **Almacenamiento de datos:**
+    - Sin credenciales de Google Sheets, los datos se guardan localmente en `data/*.csv`
+    - Para sincronización en la nube, añade tu cuenta de servicio GCP a `.streamlit/secrets.toml`
+    - Ver `README.md` para la guía completa de configuración
     """)
